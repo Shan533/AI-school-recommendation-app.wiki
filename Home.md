@@ -16,7 +16,7 @@ The AI School Recommendation App is a modern web application designed for discov
 |-----------------------------|--------------------------------------------|
 | [🧠 Architecture Overview](Architecture-Overview) | Tech stack, application structure, APIs & data flow.     |
 | [🚀 Dev Setup Guide](Developer-Setup-Guide)        | Clone, install dependencies, and run the project locally.               |
-| [✨ Commit & PR Workflow](Commit-and-PR-Workflow)  | Git conventions, commit format, and Graphite workflow.  |
+| [✨ Commit & PR Workflow](Commit-Workflow)  | Git conventions, commit format, and Graphite workflow.  |
 | [🧪 Testing Strategy](Testing-Strategy)       | Unit tests, integration tests, and end-to-end testing guidelines.             |
 
 ---
