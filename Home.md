@@ -16,11 +16,8 @@ The AI School Recommendation App is a modern web application designed for discov
 |-----------------------------|--------------------------------------------|
 | [🧠 Architecture Overview](Architecture-Overview) | Tech stack, application structure, APIs & data flow.     |
 | [🚀 Dev Setup Guide](Developer-Setup-Guide)        | Clone, install dependencies, and run the project locally.               |
-| [🧪 Testing Strategy](Testing-Strategy)       | Unit tests, integration tests, and end-to-end testing guidelines.             |
-| [📦 Deployment Guide](Deployment-Guide)      | How to deploy the app to Vercel.  |
-| [🔐 Auth System](Authentication-System)           | Details on user authentication using Supabase Auth.                |
 | [✨ Commit & PR Workflow](Commit-and-PR-Workflow)  | Git conventions, commit format, and Graphite workflow.  |
-| [🔄 API Documentation](API-Documentation)     | Details on the API routes available in the application.     |
+| [🧪 Testing Strategy](Testing-Strategy)       | Unit tests, integration tests, and end-to-end testing guidelines.             |
 
 ---
 
