@@ -61,7 +61,7 @@ gt stack  # to view
 </li>
 </ol>
 <blockquote>
-<p>For full guide, see: <a href="https://chatgpt.com/g/g-67d353b1190c8191887721bcfb302ce9-your-cs-bf/c/LINK_TO_STACKED_PR_DOC">Stacked PR Workflow</a></p>
+<p>For full guide, see: <a href="STACKED_PR">Stacked PR Workflow</a></p>
 </blockquote>
 <hr>
 <h4>Option B: 💡 Standard Git Flow (Single PR)</h4>
