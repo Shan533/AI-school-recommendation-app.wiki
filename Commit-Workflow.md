@@ -61,7 +61,7 @@ gt stack  # to view
 </li>
 </ol>
 <blockquote>
-<p>For full guide, see: <a href="STACKED_PR">Stacked PR Workflow</a></p>
+<p>For full guide, see: <a href="Stacked-PR-Workflow">Stacked PR Workflow</a></p>
 </blockquote>
 <hr>
 <h4>Option B: 💡 Standard Git Flow (Single PR)</h4>
@@ -213,7 +213,7 @@ It supports two modes:
    gt stack  # to view
    ```
 
-> For full guide, see: [[Stacked PR Workflow](https://github.com/Shan533/AI-school-recommendation-app/wiki/Stacked-PR-Workflow)](LINK_TO_STACKED_PR_DOC)
+> For full guide, see: [Stacked-PR-Workflow]
 
 ---
 
