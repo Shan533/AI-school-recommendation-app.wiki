@@ -1,12 +1,21 @@
 <html><head></head><body><p><strong>Graphite + Git Commit Workflow (for Team Collaboration) ✨</strong></p>
 <hr>
 <h3>🚀 Purpose</h3>
-<p>This doc describes a clean and scalable Git + Graphite (<code inline="">gt</code>) workflow for managing stacked pull requests in a collaborative team environment. Ideal for fast-moving feature development.</p>
+<p>This doc describes a clean and scalable Git + Graphite (<code inline="">gt</code>) workflow for managing commits and pull requests in a collaborative team environment. Ideal for fast-moving feature development.</p>
+<p>It supports two modes:</p>
+<ul>
+<li>
+<p><strong>Standard Git</strong> (no Graphite): for simple one-branch features or hotfixes</p>
+</li>
+<li>
+<p><strong>Graphite CLI (<code inline="">gt</code>)</strong>: for stacked PR workflows and cleaner organization (recommended)</p>
+</li>
+</ul>
 <hr>
 <h3>🔹 Setup (One-Time)</h3>
 <ol>
 <li>
-<p><strong>Install Graphite CLI</strong>:</p>
+<p><strong>Install Graphite CLI (optional but recommended)</strong>:</p>
 <pre><code class="language-bash">brew install withgraphite/tap/graphite
 # or
 npm install -g @withgraphite/graphite-cli@stable
@@ -22,31 +31,60 @@ npm install -g @withgraphite/graphite-cli@stable
 </li>
 </ol>
 <hr>
-<h3>🔄 Daily Workflow</h3>
-<h4>1. <strong>Start a Stack</strong></h4>
-<pre><code class="language-bash"># Make sure you're on main and up to date
-git checkout main
+<h3>🔄 Daily Workflow Options</h3>
+<h4>Option A: ✨ Using Graphite (Stacked PR Workflow)</h4>
+<p><strong>Recommended for multi-step features.</strong></p>
+<ol>
+<li>
+<p><strong>Start a Stack</strong></p>
+<pre><code class="language-bash">git checkout main
 git pull origin main
-
-# Start the base of your stack
 gt create -m "feat: set up login UI #123"
 </code></pre>
-<h4>2. <strong>Add Another Layer (New Feature)</strong></h4>
-<pre><code class="language-bash"># Add a stacked change
-# This automatically creates a branch on top of the last one
-
-gt create -m "feat: hook up login API #124"
+</li>
+<li>
+<p><strong>Stack New Changes</strong></p>
+<pre><code class="language-bash">gt create -m "feat: hook up login API #124"
 </code></pre>
-<h4>3. <strong>Make Changes and Commit</strong></h4>
-<pre><code class="language-bash"># Make code changes
-# Stage and commit as usual
-
-git add .
+</li>
+<li>
+<p><strong>Commit Normally</strong></p>
+<pre><code class="language-bash">git add .
 git commit -m "refactor: improve login error handling #124"
 </code></pre>
+</li>
+<li>
+<p><strong>Submit Stack</strong></p>
+<pre><code class="language-bash">gt submit
+gt stack  # to view
+</code></pre>
+</li>
+</ol>
 <blockquote>
-<p>👉 Tip: Use small, atomic commits inside each PR.</p>
+<p>For full guide, see: <a href="https://chatgpt.com/g/g-67d353b1190c8191887721bcfb302ce9-your-cs-bf/c/LINK_TO_STACKED_PR_DOC">Stacked PR Workflow</a></p>
 </blockquote>
+<hr>
+<h4>Option B: 💡 Standard Git Flow (Single PR)</h4>
+<ol>
+<li>
+<p><strong>Start from Main</strong></p>
+<pre><code class="language-bash">git checkout main
+git pull origin main
+git checkout -b feature/login-ui
+</code></pre>
+</li>
+<li>
+<p><strong>Commit Code</strong></p>
+<pre><code class="language-bash">git add .
+git commit -m "feat: add login form layout #201"
+</code></pre>
+</li>
+<li>
+<p><strong>Push &amp; Create PR</strong></p>
+<pre><code class="language-bash">git push origin feature/login-ui
+</code></pre>
+</li>
+</ol>
 <hr>
 <h3>📃 Commit Message Rules</h3>
 <p>Use this format for all commits and PR titles:</p>
@@ -84,32 +122,6 @@ docs(readme): add Graphite usage guide #168
 <p>✨ Always end your commit message with the related issue number using <code inline="">#&lt;number&gt;</code> (e.g. <code inline="">#123</code>)</p>
 </blockquote>
 <hr>
-<h3>🔧 Syncing with Team</h3>
-<h4>4. <strong>Rebase Stack on Latest Main</strong></h4>
-<pre><code class="language-bash">gt rebase
-</code></pre>
-<p>This updates your entire stack on top of the latest <code inline="">main</code>.</p>
-<h4>5. <strong>Submit PR(s)</strong></h4>
-<pre><code class="language-bash">gt submit  # opens PRs for each branch in the stack
-</code></pre>
-<h4>6. <strong>View and Manage Stack</strong></h4>
-<pre><code class="language-bash">gt stack
-</code></pre>
-<p>Shows a pretty graph of your local stack and status.</p>
-<hr>
-<h3>🔄 Keeping It Clean</h3>
-<ul>
-<li>
-<p>Use <code inline="">gt move</code> to rearrange stack order.</p>
-</li>
-<li>
-<p>Use <code inline="">gt restack</code> if you manually reorder or change base commits.</p>
-</li>
-<li>
-<p>Delete local branches with <code inline="">gt delete</code> after merge.</p>
-</li>
-</ul>
-<hr>
 <h3>🚧 Rules of Thumb (Team Guidelines)</h3>
 
 Guideline | Description
@@ -138,13 +150,18 @@ Squash on Merge | Either squash or keep linear history based on team preference
 
 ### 🚀 Purpose
 
-This doc describes a clean and scalable Git + Graphite (`gt`) workflow for managing stacked pull requests in a collaborative team environment. Ideal for fast-moving feature development.
+This doc describes a clean and scalable Git + Graphite (`gt`) workflow for managing commits and pull requests in a collaborative team environment. Ideal for fast-moving feature development.
+
+It supports two modes:
+
+* **Standard Git** (no Graphite): for simple one-branch features or hotfixes
+* **Graphite CLI (`gt`)**: for stacked PR workflows and cleaner organization (recommended)
 
 ---
 
 ### 🔹 Setup (One-Time)
 
-1. **Install Graphite CLI**:
+1. **Install Graphite CLI (optional but recommended)**:
 
    ```bash
    brew install withgraphite/tap/graphite
@@ -162,39 +179,66 @@ This doc describes a clean and scalable Git + Graphite (`gt`) workflow for manag
 
 ---
 
-### 🔄 Daily Workflow
+### 🔄 Daily Workflow Options
 
-#### 1. **Start a Stack**
+#### Option A: ✨ Using Graphite (Stacked PR Workflow)
 
-```bash
-# Make sure you're on main and up to date
-git checkout main
-git pull origin main
+**Recommended for multi-step features.**
 
-# Start the base of your stack
-gt create -m "feat: set up login UI #123"
-```
+1. **Start a Stack**
 
-#### 2. **Add Another Layer (New Feature)**
+   ```bash
+   git checkout main
+   git pull origin main
+   gt create -m "feat: set up login UI #123"
+   ```
 
-```bash
-# Add a stacked change
-# This automatically creates a branch on top of the last one
+2. **Stack New Changes**
 
-gt create -m "feat: hook up login API #124"
-```
+   ```bash
+   gt create -m "feat: hook up login API #124"
+   ```
 
-#### 3. **Make Changes and Commit**
+3. **Commit Normally**
 
-```bash
-# Make code changes
-# Stage and commit as usual
+   ```bash
+   git add .
+   git commit -m "refactor: improve login error handling #124"
+   ```
 
-git add .
-git commit -m "refactor: improve login error handling #124"
-```
+4. **Submit Stack**
 
-> 👉 Tip: Use small, atomic commits inside each PR.
+   ```bash
+   gt submit
+   gt stack  # to view
+   ```
+
+> For full guide, see: [[Stacked PR Workflow](https://github.com/Shan533/AI-school-recommendation-app/wiki/Stacked-PR-Workflow)](LINK_TO_STACKED_PR_DOC)
+
+---
+
+#### Option B: 💡 Standard Git Flow (Single PR)
+
+1. **Start from Main**
+
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b feature/login-ui
+   ```
+
+2. **Commit Code**
+
+   ```bash
+   git add .
+   git commit -m "feat: add login form layout #201"
+   ```
+
+3. **Push & Create PR**
+
+   ```bash
+   git push origin feature/login-ui
+   ```
 
 ---
 
@@ -226,40 +270,6 @@ docs(readme): add Graphite usage guide #168
 * `test`: add or fix tests
 
 > ✨ Always end your commit message with the related issue number using `#<number>` (e.g. `#123`)
-
----
-
-### 🔧 Syncing with Team
-
-#### 4. **Rebase Stack on Latest Main**
-
-```bash
-gt rebase
-```
-
-This updates your entire stack on top of the latest `main`.
-
-#### 5. **Submit PR(s)**
-
-```bash
-gt submit  # opens PRs for each branch in the stack
-```
-
-#### 6. **View and Manage Stack**
-
-```bash
-gt stack
-```
-
-Shows a pretty graph of your local stack and status.
-
----
-
-### 🔄 Keeping It Clean
-
-* Use `gt move` to rearrange stack order.
-* Use `gt restack` if you manually reorder or change base commits.
-* Delete local branches with `gt delete` after merge.
 
 ---
 
