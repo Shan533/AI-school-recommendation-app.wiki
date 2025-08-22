@@ -29,25 +29,4 @@ The AI School Recommendation App is a modern web application designed for discov
 
 ---
 
-## 📆 Project Milestones
-
-The project is being developed in phases to deliver value incrementally.
-
-- **✅ Phase 1: Core Functionality & Backend Setup (Complete)**
-  - Project setup, database schema, and user authentication.
-  - Admin dashboard with CRUD operations and CSV bulk upload.
-  - Public pages for viewing schools and programs.
-
-- **- Phase 2: User Engagement Features**
-  - Implement user reviews and ratings system.
-  - Create user profiles and a "My Reviews" page.
-  - Display dual ranking system (official vs. user-generated).
-
-- **- Phase 3: Personalization & AI**
-  - Implement "like/save" functionality and collections.
-  - Build a recommendation engine based on filtering.
-  - Integrate AI to generate personalized recommendation explanations.
-
----
-
 Let’s build something amazing together 🥰
