@@ -1,7 +1,7 @@
 <html><head></head><body><p><strong>Stacked PR Workflow (Using Graphite CLI)</strong></p>
 <hr>
 <h3>🚀 Purpose</h3>
-<p>This guide explains how to create and manage stacked pull requests (PRs) using the <code inline="">gt</code> CLI from Graphite. It is designed to extend our <a href="https://chatgpt.com/g/g-67d353b1190c8191887721bcfb302ce9-your-cs-bf/c/LINK_TO_MAIN_DOC">main Git Commit Workflow</a> and help teams build clean, reviewable layers of changes.</p>
+<p>This guide explains how to create and manage stacked pull requests (PRs) using the <code inline="">gt</code> CLI from Graphite. It is designed to extend our <a href="https://github.com/Shan533/AI-school-recommendation-app/wiki/Commit-Workflow">main Git Commit Workflow</a> and help teams build clean, reviewable layers of changes.</p>
 <hr>
 <h3>🔧 When to Use Stacked PRs</h3>
 <ul>
