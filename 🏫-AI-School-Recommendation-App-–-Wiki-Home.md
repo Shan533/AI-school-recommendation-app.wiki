@@ -1,5 +1,3 @@
-# 🏫 AI School Recommendation App – Wiki Home
-
 Welcome to the project documentation! Here you’ll find everything needed to understand, develop, and collaborate on this project. 💻✨
 
 ---
