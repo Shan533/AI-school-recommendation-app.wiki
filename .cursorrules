@@ -46,11 +46,26 @@ This is a GitHub wiki repository for the AI School Recommendation App project. T
 - Bold important concepts and **action items**
 - Use bullet points for lists and step-by-step instructions
 
-### File Organization
+### File Organization and Navigation
+
+#### 1. File Naming and Structure
 - Keep filenames descriptive and use kebab-case (e.g., `Developer-Setup-Guide.md`)
-- Update the Home.md navigation table when adding new pages
-- Cross-reference related documentation using wiki-style links
 - Maintain consistency in document structure across all pages
+- Follow the established pattern for similar document types
+
+#### 2. Documentation Navigation
+- **MUST** update Home.md when adding new documentation:
+  - Add entry to the Quick Links table
+  - Use appropriate emoji for the topic
+  - Provide clear, concise description
+- Add cross-references in related documents
+- Consider adding links to the footer if it's a major document
+
+#### 3. Cross-Referencing
+- Use wiki-style links: `[Link Text](Document-Name)`
+- Add a "Related Documents" section at the bottom of each doc
+- Link to parent/child documents where applicable
+- Ensure bidirectional linking for related content
 
 ## Technical Documentation Rules
 
