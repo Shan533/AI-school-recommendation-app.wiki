@@ -1,0 +1,134 @@
+# AI School Recommendation App Wiki - Cursor Rules
+
+This is a GitHub wiki repository for the AI School Recommendation App project. These rules ensure consistent documentation practices and effective collaboration.
+
+## Project Context
+- **Main Repository**: [AI-school-recommendation-app](https://github.com/Shan533/AI-school-recommendation-app)
+- **Tech Stack**: Next.js 15, Supabase, TypeScript, Tailwind CSS, shadcn/ui
+- **Purpose**: Documentation hub for architecture, setup guides, workflows, and testing strategies
+
+## Documentation Standards
+
+### Document Structure Requirements
+
+#### 1. Table of Contents
+- **MUST** start each document with a Table of Contents (ToC)
+- Use the format `## Table of Contents 📑`
+- Include all major sections and important subsections
+- Use proper Markdown heading links (e.g., `[Section Name](#section-name)`)
+- Indent subsections for better readability
+
+#### 2. Internal Document Linking
+- Link to related wiki pages using wiki-style links (e.g., `[Setup Guide](Developer-Setup-Guide)`)
+- Add "Related Documents" section at the end if there are connected topics
+- Use relative links for internal documentation
+- Highlight prerequisite documents if any
+
+#### 3. Writing Style
+- Use clear, concise language suitable for technical documentation
+- Write in English with Chinese summaries when requested
+- Keep paragraphs short and focused (3-4 sentences max)
+- Use active voice and present tense
+- Avoid jargon unless necessary, explain technical terms
+- Use emojis sparingly and only for navigation/section headers (📚, 🧭, ✨, etc.)
+
+#### 4. Content Structure
+- Start with a brief overview and purpose statement
+- Use horizontal rules (`---`) to separate major sections
+- Use consistent heading hierarchy (## for main sections, ### for subsections)
+- End with actionable next steps or quick reference sections
+- Include examples for complex concepts
+
+### Formatting Guidelines
+- Use tables for structured information (tech stack, commands, etc.)
+- Code blocks should specify language for syntax highlighting
+- Use backticks for inline code, file paths, and technical terms
+- Bold important concepts and **action items**
+- Use bullet points for lists and step-by-step instructions
+
+### File Organization
+- Keep filenames descriptive and use kebab-case (e.g., `Developer-Setup-Guide.md`)
+- Update the Home.md navigation table when adding new pages
+- Cross-reference related documentation using wiki-style links
+- Maintain consistency in document structure across all pages
+
+## Technical Documentation Rules
+
+### Architecture Documentation
+- Include diagrams using Mermaid when helpful for complex flows
+- Document both current state and planned future enhancements
+- Explain technology choices and trade-offs
+- Keep architecture docs updated with major system changes
+
+### Setup and Workflow Guides
+- Provide complete, step-by-step instructions
+- Include prerequisite checks and troubleshooting sections
+- Use actual command examples with expected outputs
+- Test instructions on fresh environments before publishing
+
+### Code References
+- When referencing code, use the main repository structure
+- Include file paths relative to project root (e.g., `src/app/`, `src/lib/`)
+- Reference specific versions or commits when discussing implementation details
+- Link to relevant files in the main repository when appropriate
+
+## Content Guidelines
+
+### What to Include
+- Architectural decisions and rationale
+- Development workflows and best practices
+- Setup instructions and troubleshooting guides
+- Testing strategies and quality assurance processes
+- Contribution guidelines and code standards
+- API documentation and integration guides
+
+### What to Avoid
+- Duplicating README content from the main repository
+- Including sensitive information (API keys, passwords, etc.)
+- Overly detailed code explanations (link to source instead)
+- Outdated screenshots or version-specific information without dates
+- Personal opinions without technical justification
+
+## Maintenance Practices
+
+### Regular Updates
+- Review and update setup guides with each major release
+- Validate all links and cross-references quarterly
+- Update architecture documentation with significant system changes
+- Refresh examples and code snippets to match current implementation
+
+### Quality Assurance
+- Test all setup instructions on clean environments
+- Verify all external links are functional
+- Ensure consistent formatting and style across all documents
+- Review for clarity and completeness before publishing
+
+## Collaboration Guidelines
+
+### Editing Workflow
+- Follow the same PR workflow as the main repository
+- Use descriptive commit messages for documentation changes
+- Review changes for accuracy and consistency
+- Update related documents when making structural changes
+
+### Review Process
+- Technical accuracy is paramount
+- Ensure instructions are clear for new developers
+- Verify all links and references work correctly
+- Check for consistent terminology and formatting
+
+## Quick Reference
+
+### Common File Patterns
+- `Home.md` - Main navigation and project overview
+- `*-Guide.md` - Step-by-step instructional content
+- `*-Overview.md` - High-level conceptual explanations
+- `*-Workflow.md` - Process and procedure documentation
+
+### Essential Links
+- Main repo: https://github.com/Shan533/AI-school-recommendation-app
+- Supabase: https://supabase.io/
+- Next.js: https://nextjs.org/
+- shadcn/ui: https://ui.shadcn.com/
+
+Remember: This wiki serves as the definitive documentation source for the project. Keep it accurate, current, and accessible to all team members and contributors.

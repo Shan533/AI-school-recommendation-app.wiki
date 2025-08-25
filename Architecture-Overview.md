@@ -1,4 +1,17 @@
+# Technical Architecture Overview
+
 This document provides a high-level overview of the technical architecture for the AI School Recommendation App. It covers the technology stack, application structure, data flow, and authentication system.
+
+## Table of Contents 📑
+
+1. [Guiding Principles](#1-guiding-principles)
+2. [Technology Stack](#2-technology-stack)
+3. [Application Architecture](#3-application-architecture)
+   - [Frontend (Next.js)](#a-frontend-nextjs)
+   - [Backend (Supabase)](#b-backend-supabase)
+4. [Data & Authentication Flow](#4-data--authentication-flow)
+   - [Data Flow](#a-data-flow)
+   - [Authentication Flow](#b-authentication-flow)
 
 ---
 

@@ -1,96 +1,27 @@
-<html><head></head><body><p><strong>Stacked PR Workflow (Using Graphite CLI)</strong></p>
-<hr>
-<h3>🚀 Purpose</h3>
-<p>This guide explains how to create and manage stacked pull requests (PRs) using the <code inline="">gt</code> CLI from Graphite. It is designed to extend our <a href="Commit-Workflow">main Git Commit Workflow</a> and help teams build clean, reviewable layers of changes.</p>
-<hr>
-<h3>🔧 When to Use Stacked PRs</h3>
-<ul>
-<li>
-<p>You are working on a large feature split into steps</p>
-</li>
-<li>
-<p>You want to get early feedback on one part while continuing the next</p>
-</li>
-<li>
-<p>You are building features that depend on an unmerged base branch</p>
-</li>
-</ul>
-<hr>
-<h3>📊 Visual Model</h3>
-<pre><code>main
-  └── PR A (feature-setup)     # gt create -m "feat: setup login UI"
-      └── PR B (feature-api)       # gt create -m "feat: hook up login API"
-          └── PR C (feature-errors)  # gt create -m "feat: login error UI"
-</code></pre>
-<p>Each PR builds on the previous one.</p>
-<hr>
-<h3>🔹 How to Stack PRs</h3>
-<h4>1. <strong>Start from Up-to-Date <code inline="">main</code></strong></h4>
-<pre><code class="language-bash">git checkout main
-git pull origin main
-</code></pre>
-<h4>2. <strong>Create the First Layer (Base)</strong></h4>
-<pre><code class="language-bash">gt create -m "feat: setup login UI #101"
-</code></pre>
-<blockquote>
-<p>This creates a new branch, commits, and submits PR A.</p>
-</blockquote>
-<h4>3. <strong>Create the Next Layer</strong></h4>
-<pre><code class="language-bash">gt create -m "feat: hook up login API #102"
-</code></pre>
-<blockquote>
-<p>This automatically stacks PR B on top of A.</p>
-</blockquote>
-<h4>4. <strong>Keep Stacking</strong></h4>
-<pre><code class="language-bash">gt create -m "feat: add login error UI #103"
-</code></pre>
-<hr>
-<h3>📈 Commit as Usual</h3>
-<p>Within each branch, commit your changes normally:</p>
-<pre><code class="language-bash">git add .
-git commit -m "refactor: extract login logic #102"
-</code></pre>
-<hr>
-<h3>🛠️ Submit and View Stack</h3>
-<h4>✉️ Submit All PRs</h4>
-<pre><code class="language-bash">gt submit
-</code></pre>
-<h4>🔍 View Your Stack</h4>
-<pre><code class="language-bash">gt stack
-</code></pre>
-<p>Shows all stacked PRs, their order, and status.</p>
-<hr>
-<h3>♻️ Keeping the Stack Healthy</h3>
+# Stacked PR Workflow (Using Graphite CLI)
 
-Task | Command
--- | --
-Rebase stack on main | gt rebase
-Reorder PRs | gt move
-Update after edits | gt restack
-Delete merged branches | gt delete
+## Table of Contents 📑
 
-
-<hr>
-<h3>🎉 Tips</h3>
-<ul>
-<li>
-<p>Keep each PR small and focused</p>
-</li>
-<li>
-<p>Include the issue number in each commit and PR title</p>
-</li>
-<li>
-<p>Rebase frequently to avoid conflicts</p>
-</li>
-</ul>
-<hr>
-<p>Let me know if you want to add code review rules, CI behavior, or Graphite web UI usage in this guide ✨</p></body></html>**Stacked PR Workflow (Using Graphite CLI)**
+1. [Purpose](#-purpose)
+2. [When to Use Stacked PRs](#-when-to-use-stacked-prs)
+3. [Visual Model](#-visual-model)
+4. [How to Stack PRs](#-how-to-stack-prs)
+   - [Start from Up-to-Date main](#1-start-from-up-to-date-main)
+   - [Create the First Layer](#2-create-the-first-layer-base)
+   - [Create the Next Layer](#3-create-the-next-layer)
+   - [Keep Stacking](#4-keep-stacking)
+5. [Commit as Usual](#-commit-as-usual)
+6. [Submit and View Stack](#️-submit-and-view-stack)
+   - [Submit All PRs](#️-submit-all-prs)
+   - [View Your Stack](#-view-your-stack)
+7. [Keeping the Stack Healthy](#️-keeping-the-stack-healthy)
+8. [Tips](#-tips)
 
 ---
 
 ### 🚀 Purpose
 
-This guide explains how to create and manage stacked pull requests (PRs) using the `gt` CLI from Graphite. It is designed to extend our [[main Git Commit Workflow](https://chatgpt.com/g/g-67d353b1190c8191887721bcfb302ce9-your-cs-bf/c/LINK_TO_MAIN_DOC)](LINK_TO_MAIN_DOC) and help teams build clean, reviewable layers of changes.
+This guide explains how to create and manage stacked pull requests (PRs) using the `gt` CLI from Graphite. It is designed to extend our [main Git Commit Workflow](Commit-Workflow) and help teams build clean, reviewable layers of changes.
 
 ---
 

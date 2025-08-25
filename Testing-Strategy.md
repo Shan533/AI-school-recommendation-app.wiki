@@ -2,6 +2,22 @@
 
 This document outlines the testing strategy for the AI School Recommendation App. Our goal is to ensure the application is reliable, maintainable, and provides a high-quality user experience by integrating testing throughout the development lifecycle.
 
+## Table of Contents 📑
+
+1. [Testing Philosophy](#1-testing-philosophy)
+2. [Types of Testing](#2-types-of-testing)
+   - [Unit Testing](#a-unit-testing)
+   - [Integration Testing](#b-integration-testing)
+   - [End-to-End (E2E) Testing](#c-end-to-end-e2e-testing)
+   - [Manual Testing](#d-manual-testing)
+3. [Manual Testing Checklist Summary](#3-manual-testing-checklist-summary)
+   - Authentication
+   - Admin CRUD
+   - Admin CSV Upload
+   - Public Pages
+   - Error Handling
+   - Mobile Responsiveness
+
 ---
 
 ## 1. Testing Philosophy

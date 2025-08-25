@@ -1,4 +1,22 @@
+# Developer Setup Guide
+
 This guide provides step-by-step instructions to set up the development environment for the AI School Recommendation App.
+
+## Table of Contents 📑
+
+1. [Prerequisites](#-prerequisites)
+2. [Step-by-Step Setup](#️-step-by-step-setup)
+   - [Clone the Repository](#1-clone-the-repository)
+   - [Install Dependencies](#2-install-dependencies)
+   - [Set Up Supabase Backend](#3-set-up-the-supabase-backend)
+     - [Create Supabase Project](#a-create-a-supabase-project)
+     - [Run Database Migration](#b-run-the-database-migration)
+   - [Configure Environment Variables](#4-configure-environment-variables)
+   - [Run Development Server](#5-run-the-development-server)
+3. [Post-Setup Configuration](#-post-setup-configuration)
+   - [Create an Admin User](#1-create-an-admin-user)
+   - [Add Test Data](#2-add-test-data-optional)
+4. [Quick Commands](#quick-commands)
 
 ---
 
