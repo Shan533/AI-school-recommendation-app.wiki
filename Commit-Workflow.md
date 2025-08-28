@@ -11,7 +11,13 @@
    - [Examples](#-examples)
    - [Common Types](#-common-types)
 5. [Rules of Thumb](#-rules-of-thumb-team-guidelines)
-6. [Optional Tools](#-optional-tools)
+6. [Handling PR Reviews and Updates](#-handling-pr-reviews-and-updates)
+   - [After Creating a PR](#after-creating-a-pr)
+7. [Merging Strategy](#-merging-strategy)
+   - [Before Merging](#before-merging)
+   - [Merge Options](#merge-options)
+   - [Post-Merge Cleanup](#post-merge-cleanup)
+8. [Optional Tools](#-optional-tools)
 
 ---
 
@@ -152,11 +158,119 @@ docs(readme): add Graphite usage guide #168
 
 ---
 
+### 🔄 Handling PR Reviews and Updates
+
+#### After Creating a PR
+
+1. **Making Changes Based on Feedback**
+   ```bash
+   # Switch to your feature branch
+   git checkout feature/your-branch
+   
+   # Make the requested changes
+   git add .
+   
+   # Option 1: Amend to previous commit (recommended for small fixes)
+   git commit --amend --no-edit  # keeps the same commit message
+   # or
+   git commit --amend -m "feat: updated commit message #123"
+   
+   # Option 2: New commit (for substantial changes or new features)
+   git commit -m "fix: address review comments #123"
+   
+   # Push updates to the PR (use --force-with-lease if amended)
+   git push --force-with-lease origin feature/your-branch
+   # or for new commits
+   git push origin feature/your-branch
+   ```
+
+   **When to use each approach:**
+   - **Amend**: Small fixes, typos, minor adjustments to existing functionality
+   - **New commit**: Substantial changes, new features, or when you want to preserve review history
+
+2. **Keeping Your Branch Updated with Main**
+   ```bash
+   # Option 1: Rebase (recommended for cleaner history)
+   git checkout main
+   git pull origin main
+   git checkout feature/your-branch
+   git rebase main
+   
+   # Option 2: Merge (if rebase is too complex)
+   git checkout feature/your-branch
+   git merge main
+   ```
+
+3. **Force Push After Rebase (if needed)**
+   ```bash
+   # Only if you rebased and need to update the PR
+   git push --force-with-lease origin feature/your-branch
+   ```
+
+### 🚀 Merging Strategy
+
+#### Before Merging
+
+1. **Final Rebase on Main**
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout feature/your-branch
+   git rebase main
+   git push --force-with-lease origin feature/your-branch
+   ```
+
+2. **Ensure All Checks Pass**
+   - ✅ All CI/CD checks green
+   - ✅ All required reviews approved
+   - ✅ No merge conflicts
+   - ✅ Branch is up-to-date with main
+
+#### Merge Options
+
+1. **Squash and Merge (Recommended)**
+   - Combines all commits into one clean commit
+   - Use this for feature branches with multiple commits
+   - Keeps main history clean and linear
+
+2. **Merge Commit**
+   - Preserves commit history from feature branch
+   - Use for important feature milestones
+   - Creates a merge commit in main
+
+3. **Rebase and Merge**
+   - Replays commits individually onto main
+   - Use when commit history is already clean
+   - No merge commit created
+
+#### Post-Merge Cleanup
+
+```bash
+# Switch to main and pull latest
+git checkout main
+git pull origin main
+
+# Delete the merged branch
+git branch -d feature/your-branch
+git push origin --delete feature/your-branch
+```
+
 ### 🚜 Optional Tools
 
 * **GitHub CLI (`gh`)**: Still useful for comments and merging.
+  ```bash
+  # Create PR from command line
+  gh pr create --title "feat: add login form" --body "Description"
+  
+  # Merge PR
+  gh pr merge --squash
+  ```
 * **Graphite Web UI**: [https://app.graphite.dev/](https://app.graphite.dev) — visual stack management.
 
 ---
+
+**Related Documents**:
+- [Stacked PR Workflow](Stacked-PR-Workflow) - Advanced workflow for complex features
+- [Testing Strategy](Testing-Strategy) - Ensuring code quality before merge
 
 Let me know if you'd like to tweak this for frontend/backend flow, testing integration, or CI/CD rules. 💕

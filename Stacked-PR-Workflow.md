@@ -15,7 +15,12 @@
    - [Submit All PRs](#️-submit-all-prs)
    - [View Your Stack](#-view-your-stack)
 7. [Keeping the Stack Healthy](#️-keeping-the-stack-healthy)
-8. [Tips](#-tips)
+8. [Handling PR Feedback and Updates](#-handling-pr-feedback-and-updates)
+   - [Making Changes After PR Creation](#making-changes-after-pr-creation)
+   - [Rebasing and Syncing with Main](#rebasing-and-syncing-with-main)
+9. [Merging Strategy](#-merging-strategy)
+   - [After PR Approval](#after-pr-approval)
+10. [Tips](#-tips)
 
 ---
 
@@ -119,12 +124,97 @@ Shows all stacked PRs, their order, and status.
 
 ---
 
+### 🔄 Handling PR Feedback and Updates
+
+#### Making Changes After PR Creation
+
+1. **For the Current Branch**
+   ```bash
+   # Option 1: Amend to previous commit (recommended for small fixes)
+   git add .
+   git commit --amend --no-edit  # keeps the same commit message
+   # or
+   git commit --amend -m "feat: updated commit message #102"
+   
+   # Option 2: New commit (for substantial changes)
+   git add .
+   git commit -m "fix: address review feedback #102"
+   
+   # Update the PR
+   gt submit
+   ```
+
+2. **If Changes Affect Lower Branches in Stack**
+   ```bash
+   # After making changes to a lower branch
+   gt restack
+   # This updates all dependent branches automatically
+   ```
+
+#### Rebasing and Syncing with Main
+
+1. **Rebase Entire Stack on Latest Main**
+   ```bash
+   git checkout main
+   git pull origin main
+   gt rebase --onto main
+   ```
+
+2. **Handle Conflicts During Rebase**
+   ```bash
+   # When conflicts occur
+   git status  # see conflicted files
+   # Resolve conflicts manually
+   git add .
+   git rebase --continue
+   
+   # Update stack after resolving
+   gt restack
+   ```
+
+### 🚀 Merging Strategy
+
+#### After PR Approval
+
+1. **Check Stack Status**
+   ```bash
+   gt stack
+   # Ensure all PRs in stack are approved
+   ```
+
+2. **Merge from Bottom to Top**
+   ```bash
+   # Merge the first PR (base of stack)
+   gt merge  # while on the base branch
+   
+   # Move to next branch and rebase
+   gt down  # move to next branch in stack
+   gt rebase --onto main
+   gt merge
+   
+   # Repeat for all branches in stack
+   ```
+
+3. **Clean Up After Merge**
+   ```bash
+   gt delete  # removes merged branches
+   git checkout main
+   git pull origin main
+   ```
+
 ### 🎉 Tips
 
 * Keep each PR small and focused
 * Include the issue number in each commit and PR title
 * Rebase frequently to avoid conflicts
+* Always rebase before requesting final review
+* Merge PRs in order from bottom to top of the stack
+* Use `gt restack` after any changes to maintain stack integrity
 
 ---
+
+**Related Documents**:
+- [Commit Workflow](Commit-Workflow) - Basic Git and commit conventions
+- [Development Extensions](Development-Extensions) - Tools to help with PR workflow
 
 Let me know if you want to add code review rules, CI behavior, or Graphite web UI usage in this guide ✨
