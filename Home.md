@@ -20,6 +20,7 @@ The AI School Recommendation App is a modern web application designed for discov
 | [🧪 Testing Strategy](Testing-Strategy)       | Unit tests, integration tests, and end-to-end testing guidelines.             |
 | [🛠️ Development Extensions](Development-Extensions)  | Recommended VS Code extensions and development tools guide.                |
 | [👋 Onboarding Guide](Onboarding-Doc)  | Complete guide for new developers joining the project.                |
+| [🔍 PR & Review Guidelines](PR-Review-Guidelines)  | Standards for pull requests and code review process.                |
 
 ---
 

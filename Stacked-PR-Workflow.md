@@ -14,13 +14,15 @@
 6. [Submit and View Stack](#️-submit-and-view-stack)
    - [Submit All PRs](#️-submit-all-prs)
    - [View Your Stack](#-view-your-stack)
-7. [Keeping the Stack Healthy](#️-keeping-the-stack-healthy)
-8. [Handling PR Feedback and Updates](#-handling-pr-feedback-and-updates)
+   - [Update PR Details and Test Plan](#-update-pr-details-and-test-plan)
+7. [Handling PR Feedback and Updates](#-handling-pr-feedback-and-updates)
    - [Making Changes After PR Creation](#making-changes-after-pr-creation)
+   - [Update Test Plan After Changes](#update-test-plan-after-changes)
+   - [Re-request Review](#re-request-review)
    - [Rebasing and Syncing with Main](#rebasing-and-syncing-with-main)
-9. [Merging Strategy](#-merging-strategy)
+8. [Merging Strategy](#-merging-strategy)
    - [After PR Approval](#after-pr-approval)
-10. [Tips](#-tips)
+9. [Tips](#-tips)
 
 ---
 
@@ -111,16 +113,22 @@ gt stack
 
 Shows all stacked PRs, their order, and status.
 
----
+#### 📝 Update PR Details and Test Plan
 
-### ♻️ Keeping the Stack Healthy
+After submitting, update each PR with proper documentation:
 
-| Task                   | Command      |
-| ---------------------- | ------------ |
-| Rebase stack on main   | `gt rebase`  |
-| Reorder PRs            | `gt move`    |
-| Update after edits     | `gt restack` |
-| Delete merged branches | `gt delete`  |
+1. **Edit PR Description** (on GitHub web interface)
+   - Follow our [PR creation template](PR-Review-Guidelines#pr-title-and-description)
+   - Add screenshots and testing evidence
+   - Update test plan with specific scenarios
+
+2. **Request Reviews**
+   - Tag reviewers and add labels via GitHub interface
+   
+3. **Monitor Review Status**
+
+4. **Address Comments or Rebase and Merge**
+   - Follow next steps
 
 ---
 
@@ -144,7 +152,20 @@ Shows all stacked PRs, their order, and status.
    gt submit
    ```
 
-2. **If Changes Affect Lower Branches in Stack**
+2. **Update Test Plan After Changes**
+   - Edit PR description on GitHub to reflect new changes
+   - Add new screenshots if UI was modified
+   - Update testing checklist with additional scenarios
+   - See [PR Review Guidelines](PR-Review-Guidelines#required-content) for requirements
+
+3. **Re-request Review**
+   ```bash
+   # After updating PR, request re-review
+   gh pr ready  # if PR was in draft
+   # Ping reviewers in PR comments about updates
+   ```
+
+4. **If Changes Affect Lower Branches in Stack**
    ```bash
    # After making changes to a lower branch
    gt restack
@@ -215,6 +236,7 @@ Shows all stacked PRs, their order, and status.
 
 **Related Documents**:
 - [Commit Workflow](Commit-Workflow) - Basic Git and commit conventions
+- [PR & Review Guidelines](PR-Review-Guidelines) - Standards for pull requests and code review
 - [Development Extensions](Development-Extensions) - Tools to help with PR workflow
 
 Let me know if you want to add code review rules, CI behavior, or Graphite web UI usage in this guide ✨

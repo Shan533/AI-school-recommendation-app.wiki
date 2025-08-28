@@ -10,14 +10,13 @@
 4. [Commit Message Rules](#-commit-message-rules)
    - [Examples](#-examples)
    - [Common Types](#-common-types)
-5. [Rules of Thumb](#-rules-of-thumb-team-guidelines)
-6. [Handling PR Reviews and Updates](#-handling-pr-reviews-and-updates)
+5. [Handling PR Reviews and Updates](#-handling-pr-reviews-and-updates)
    - [After Creating a PR](#after-creating-a-pr)
-7. [Merging Strategy](#-merging-strategy)
+6. [Merging Strategy](#-merging-strategy)
    - [Before Merging](#before-merging)
    - [Merge Options](#merge-options)
    - [Post-Merge Cleanup](#post-merge-cleanup)
-8. [Optional Tools](#-optional-tools)
+7. [Optional Tools](#-optional-tools)
 
 ---
 
@@ -113,6 +112,8 @@ It supports two modes:
    git push origin feature/login-ui
    ```
 
+> For PR creation standards and templates, see: [PR & Review Guidelines](PR-Review-Guidelines)
+
 ---
 
 ### 📃 Commit Message Rules
@@ -143,18 +144,6 @@ docs(readme): add Graphite usage guide #168
 * `test`: add or fix tests
 
 > ✨ Always end your commit message with the related issue number using `#<number>` (e.g. `#123`)
-
----
-
-### 🚧 Rules of Thumb (Team Guidelines)
-
-| Guideline       | Description                                                   |
-| --------------- | ------------------------------------------------------------- |
-| Small PRs       | Keep each PR focused and under ~300 lines for easy review    |
-| Logical Layers  | Each PR should represent a meaningful and reviewable step     |
-| Commit Often    | Make clear, incremental commits within each PR                |
-| Clean Rebase    | Always rebase before submitting to keep history clean         |
-| Squash on Merge | Either squash or keep linear history based on team preference |
 
 ---
 
@@ -271,6 +260,7 @@ git push origin --delete feature/your-branch
 
 **Related Documents**:
 - [Stacked PR Workflow](Stacked-PR-Workflow) - Advanced workflow for complex features
+- [PR & Review Guidelines](PR-Review-Guidelines) - Standards for pull requests and code review
 - [Testing Strategy](Testing-Strategy) - Ensuring code quality before merge
 
 Let me know if you'd like to tweak this for frontend/backend flow, testing integration, or CI/CD rules. 💕

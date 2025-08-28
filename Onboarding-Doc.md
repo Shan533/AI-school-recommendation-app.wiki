@@ -76,8 +76,9 @@ Follow our detailed [Developer Setup Guide](Developer-Setup-Guide) for:
    - Linting (`npm run lint`)
    - Tests (`npm run test`)
    - Type checking (`npm run type-check`)
-3. Fill out the PR template completely
-4. Request reviews from team members
+3. Fill out the PR template completely (see [PR & Review Guidelines](PR-Review-Guidelines))
+4. Include required screenshots and testing evidence
+5. Request reviews from team members
 
 ---
 
@@ -88,6 +89,7 @@ Follow our detailed [Developer Setup Guide](Developer-Setup-Guide) for:
 - [Developer Setup Guide](Developer-Setup-Guide) - Detailed setup instructions
 - [Testing Strategy](Testing-Strategy) - Testing guidelines and practices
 - [Commit Workflow](Commit-Workflow) - Git and PR processes
+- [PR & Review Guidelines](PR-Review-Guidelines) - Pull request standards and code review
 
 ### Tools and Extensions
 - [Development Extensions](Development-Extensions) - Recommended VS Code extensions
