@@ -11,12 +11,15 @@ This document outlines the testing strategy for the AI School Recommendation App
    - [End-to-End (E2E) Testing](#c-end-to-end-e2e-testing)
    - [Manual Testing](#d-manual-testing)
 3. [Manual Testing Checklist Summary](#3-manual-testing-checklist-summary)
-   - Authentication
-   - Admin CRUD
-   - Admin CSV Upload
-   - Public Pages
-   - Error Handling
-   - Mobile Responsiveness
+4. [Running Tests Locally](#-running-tests-locally)
+   - Jest Tests (Pure Functions)
+   - Vitest Tests (Server Components & API Routes)
+   - All Tests
+5. [Coverage Maintenance](#-coverage-maintenance)
+   - Coverage Goals
+   - Coverage Monitoring
+   - Local Coverage Reports
+   - Best Practices
 
 ---
 
@@ -37,20 +40,25 @@ We employ several types of testing, each serving a specific purpose.
 ### a. Unit Testing
 
 -   **Objective**: To test individual components and functions in isolation. This is the fastest and most common type of test.
--   **Tools**: [Jest](https://jestjs.io/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+-   **Tools**: [Jest](https://jestjs.io/) and [Vitest](https://vitest.dev/) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+-   **Framework Strategy**:
+    -   **Jest**: Pure functions, schema validation, simple components
+    -   **Vitest**: Server Actions, API routes, Server Components (better ESM support)
 -   **What We Test**:
     -   **UI Components**: Rendering correctness, state changes, and event handling (e.g., does a button's `onClick` fire correctly?).
     -   **Utility Functions**: Logic within `src/lib/utils.ts` and other helper files.
     -   **Server Actions**: Mocking database calls to verify the logic within Server Actions.
+    -   **API Routes**: HTTP request/response handling with proper authentication and validation.
 
 ### b. Integration Testing
 
 -   **Objective**: To verify that different parts of the application work together as expected.
--   **Tools**: Jest and React Testing Library.
+-   **Tools**: Jest and Vitest with React Testing Library.
 -   **What We Test**:
     -   **Forms**: The entire flow of filling out a form, submitting it, and verifying the result (e.g., adding a new school).
     -   **Authentication Flow**: How login/register components interact with Server Actions and Supabase Auth.
     -   **Data Display**: Components that fetch and display data, ensuring the parent and child components interact correctly.
+    -   **API Integration**: Complete request/response cycles with database operations.
 
 ### c. End-to-End (E2E) Testing
 
@@ -83,3 +91,56 @@ The following is a high-level summary of the manual testing checklist.
 | **Public Pages**           | - Verify school and program lists load correctly.<br>- Check detail pages (`/schools/[id]`). |
 | **Error Handling**         | - Test invalid URLs (e.g., `/schools/invalid-id`).<br>- Test unauthorized access attempts. |
 | **Mobile Responsiveness**  | - Verify layouts on mobile, tablet, and desktop screen sizes.                          |
+
+---
+
+## 🧪 Running Tests Locally
+
+### **Jest Tests** (Pure Functions)
+```bash
+npm test                    # Run all Jest tests
+npm run test:coverage       # Generate Jest coverage report
+npm run test:watch          # Watch mode for development
+```
+
+### **Vitest Tests** (Server Components & API Routes)
+```bash
+npm run test:vitest         # Run all Vitest tests
+npm run test:vitest:coverage # Generate Vitest coverage report
+npm run test:vitest:ui      # Interactive test UI with coverage visualization
+npm run test:vitest:watch   # Watch mode for development
+```
+
+### **All Tests**
+```bash
+# Run both Jest and Vitest
+npm test && npm run test:vitest
+```
+
+---
+
+## 📈 Coverage Maintenance
+
+### **Coverage Goals**
+- **Critical Business Logic**: Maintain 95%+ coverage (auth, validation, API routes)
+- **Utility Functions**: Maintain 100% coverage
+- **Database Helpers**: Maintain 95%+ coverage
+
+### **Coverage Monitoring**
+- **CI Integration**: Automated coverage reports on every PR
+- **Trend Tracking**: Coverage changes are highlighted in PR comments
+- **Quality Gates**: Prevent coverage regression in critical modules
+
+### **Local Coverage Reports**
+```bash
+# View HTML coverage reports
+npm run test:coverage && open coverage/lcov-report/index.html
+npm run test:vitest:coverage && open coverage/index.html
+```
+
+### **Best Practices**
+- **Write tests first** for new features (TDD approach)
+- **Review coverage reports** before committing changes
+- **Focus on edge cases** and error scenarios
+- **Mock external dependencies** properly (Supabase, Next.js APIs)
+- **Test both success and failure paths** for all critical functions
