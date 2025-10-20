@@ -284,22 +284,88 @@ If you encounter issues not covered in this guide:
 
 ## Quick Reference
 
+### CSV Upload Templates
+
+#### Schools CSV Template
+```csv
+name,initial,type,region,location,year_founded,qs_ranking,website_url
+Massachusetts Institute of Technology,MIT,Private,United States,Cambridge MA,1861,1,https://web.mit.edu
+Stanford University,Stanford,Private,United States,Stanford CA,1885,2,https://stanford.edu
+```
+
+#### Programs CSV Template
+```csv
+name,school_id,degree,duration_years,delivery_method,schedule_type,is_stem,currency,total_tuition
+Computer Science,123e4567-e89b-12d3-a456-426614174000,Master,2,Onsite,Full-time,true,USD,50000
+Data Science,123e4567-e89b-12d3-a456-426614174000,Master,1.5,Hybrid,Full-time,true,USD,45000
+```
+
 ### Required Fields Summary
 
 **Schools:**
-- name, type, region
+- `name` (required)
+- `type` (required) 
+- `region` (required)
 
 **Programs:**
-- name, school_id, degree
+- `name` (required)
+- `school_id` (required) - Must be valid UUID from schools table
+- `degree` (required)
 
-### Valid Enum Values
+### Valid Values Quick Reference
 
-**School Types:** Public, Private, Art & Design, Community College
-**Regions:** United States, United Kingdom, Canada, Europe, Asia, Australia, Other
-**Degrees:** Bachelor, Master, PhD, Associate, Certificate, Diploma
-**Delivery Methods:** Onsite, Online, Hybrid, Flexible
-**Schedule Types:** Full-time, Part-time, Flexible
-**Application Difficulty:** SSR, SR, R, N
+| Field | Valid Values |
+|-------|-------------|
+| **School Types** | Public, Private, Art & Design, Community College |
+| **Regions** | United States, United Kingdom, Canada, Europe, Asia, Australia, Other |
+| **Degrees** | Bachelor, Master, PhD, Associate, Certificate, Diploma |
+| **Delivery Methods** | Onsite, Online, Hybrid, Flexible |
+| **Schedule Types** | Full-time, Part-time, Flexible |
+| **Application Difficulty** | SSR, SR, R, N |
+
+### Validation Rules Summary
+
+| Field | Range/Format |
+|-------|-------------|
+| **Year Founded** | 1000-2025 |
+| **QS Ranking** | 1-2000 |
+| **Duration** | 0.5-8.0 years |
+| **Credits** | 1-200 |
+| **IELTS Score** | 0.0-9.0 |
+| **TOEFL Score** | 0-120 |
+| **GRE Score** | 260-340 |
+| **GPA** | 0.00-4.00 |
+| **Letters of Recommendation** | 0-10 |
+| **Boolean Values** | true/false, 1/0, Y/N, y/n (case insensitive) |
+| **Date Format** | YYYY-MM-DD (e.g., 2024-01-15) |
+| **JSON Format** | Valid JSON for add_ons field |
+
+### Common Errors & Solutions
+
+| Error | Solution |
+|-------|----------|
+| "Invalid school type" | Use exact values: Public, Private, Art & Design, Community College |
+| "School ID not found" | Ensure school_id exists in schools table |
+| "Invalid JSON format" | Check add_ons JSON syntax |
+| "Year founded out of range" | Use years between 1000-2025 |
+| "Duplicate school found" | School name or initial already exists |
+| "Duplicate program found" | Program name already exists for this school |
+
+### Upload Process Checklist
+
+1. **Prepare CSV** → Follow format requirements
+2. **Select File** → Choose .csv file
+3. **Upload** → Click upload button
+4. **Review Results** → Check success/error counts
+5. **Fix Errors** → Update CSV and re-upload if needed
+
+### Best Practices Tips
+
+- ✅ Test with small files first
+- ✅ Check all school_id values exist
+- ✅ Use provided templates as starting point
+- ✅ Review upload results carefully
+- ✅ Keep backup of original data
 
 ### File Format Requirements
 
