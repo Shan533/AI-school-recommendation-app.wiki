@@ -1,4 +1,4 @@
-Welcome to the project documentation! Here you’ll find everything needed to understand, develop, and collaborate on this project. 💻✨
+Welcome to the project documentation! Here you'll find everything needed to understand, develop, and collaborate on this project. 💻✨
 
 ---
 
@@ -22,6 +22,7 @@ The AI School Recommendation App is a modern web application designed for discov
 | [🛠️ Development Extensions](Development-Extensions)  | Recommended VS Code extensions and development tools guide.                |
 | [👋 Onboarding Guide](Onboarding-Doc)  | Complete guide for new developers joining the project.                |
 | [🔍 PR & Review Guidelines](PR-Review-Guidelines)  | Standards for pull requests and code review process.                |
+| [👨‍💼 Admin User Guide](Admin-User-Guide)  | Comprehensive guide for administrators to manage schools, programs, and data.                |
 
 ---
 
@@ -33,4 +34,4 @@ The AI School Recommendation App is a modern web application designed for discov
 
 ---
 
-Let’s build something amazing together 🥰
+Let's build something amazing together 🥰
